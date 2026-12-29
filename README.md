@@ -320,6 +320,21 @@ pause, shutdown, request guards, SSE), the clipboard monitor (deduplication,
 ignored content, screenshot-before-save, failures), clipboard parsing,
 screenshot file naming and port handling.
 
+### Annotation tests
+
+The app does not need Node.js. To test its annotation shortcuts locally, use
+Node.js 24 and run these commands from the repository root:
+
+```bash
+npm ci --ignore-scripts --prefix tests/frontend
+npm test --prefix tests/frontend
+```
+
+These tests load the page in jsdom, select text, press the annotation key,
+and check the exact word sent to a fake API. No browser, clipboard or display
+server is required. GitHub Actions runs them on every push and pull request
+alongside pytest on Python 3.10, 3.12 and the latest stable Python 3.
+
 ### Project layout
 
 ```
